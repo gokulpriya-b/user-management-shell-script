@@ -1,0 +1,28 @@
+#!/bin/bash
+
+logfile="user_log.txt"
+
+echo "User creation started at $(date)" >> $logfile
+
+read -p "Enter username: " username
+
+# Check if user exists
+if id "$username" &>/dev/null
+then
+    echo "User already exists" >> $logfile
+    echo "User exists!"
+else
+    # Create user
+    sudo useradd -m $username
+
+    # Set password
+    echo "$username:1234" | sudo chpasswd
+
+    # Create custom folder
+    mkdir -p /home/$username/project
+
+    echo "User $username created successfully" >> $logfile
+    echo "User created!"
+fi
+
+echo "---------------------" >> $logfile
